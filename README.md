@@ -1,19 +1,21 @@
-# PricingPulse
+# 📈 PricingPulse
 
-![CI](https://github.com/<your-username>/pricingpulse/actions/workflows/ci.yml/badge.svg)
+> A pricing decision lab: test prices on virtual customers and learning AI rivals before risking real money.
 
-A pricing decision lab. Instead of guessing, a business tests prices, plans and discounts on **1,000 virtual customers** and **AI competitors**, and sees the profit *and* the risk before touching real money.
+**Live demo:** https://pricingpulse-4flxftrofmkn6jkqyywv6l.streamlit.app/
 
-## Features
-- **Tier simulator:** assign features to Free, Pro and Enterprise; customers pick the plan with the most value for their money.
-- **Discount trap:** shows the extra volume a discount needs to break even (`d / (m - d)`).
-- **Risk range:** 300 simulated markets show the chance a pricing change beats today's.
-- **Price war arena:** you vs two reactive rival shops, with rivals that learn by Q-learning (3,000 simulated years). Live battle plus a 4-strategy tournament. Finding: learning rivals drift to ₹399 and holding ₹499 loses; winning share and winning profit are different goals.
-- **Human vs AI:** set your own prices and see who earns more.
-- **Elasticity from data:** upload a CSV, get a log-log regression with a bootstrap confidence interval and a backtest error.
-- **Best-price curves:** revenue vs profit across prices, showing revenue-max and profit-max differ.
-- **Compare scenarios:** save pricing plans and compare profit, customers and risk against today.
-- **Customer segments:** KMeans groups virtual customers.
+
+## The problem
+Small businesses set prices by guessing. A wrong price or discount can quietly lose money, and a competitor's reaction can turn it into a price war.
+
+## Our solution
+PricingPulse lets a business try prices, discounts, plan features and competitor reactions on a simulated market first, and shows the profit and the risk before any real money is used.
+
+## Key finding
+Learning rivals drift to ₹399 on their own, so holding ₹499 earns the least. Always undercutting wins every game, but the learned agent earns more profit: winning share and winning profit are different goals.
+
+## Limits
+Customers and markets are simulated assumptions, not real data. The price war uses 6 price levels and 3 shops.
 
 ## Run
 ```bash
@@ -29,4 +31,3 @@ Push to GitHub, then deploy `app.py` on Streamlit Community Cloud.
 ## Structure
 `engine/` simulation, arena and ML (pure Python) · `app.py` Streamlit UI · `tests/` pytest, run by GitHub Actions
 
-All customer and market numbers are sample assumptions, not real business data.
