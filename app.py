@@ -9,7 +9,7 @@ Streamlit re-runs this file from top to bottom every time the user moves a slide
 """
 import altair as alt
 import numpy as np
-import pandas as pd
+import pandas as pd 
 import streamlit as st
 
 from engine import arena as ar, market as mk, ml
@@ -42,13 +42,12 @@ with st.sidebar:
 # The same 1,000 virtual customers are used everywhere, so results are comparable.
 C0 = mk.customers(demand=demand)
 # cache_data = remember slow results (risk test, Q-learning) so the app stays fast
+mc = st.cache_data(mk.monte_carlo)
 trained = st.cache_data(ar.train)
 sim = lambda p, e, d, pl: mk.simulate(C0, p, e, d, pl, pro_cost)
 # 'now' = the user's prices, 'base' = today's prices; every metric is shown as the difference
 now, base = sim(pro, ent, disc, plan), sim(mk.TODAY["pro"], mk.TODAY["ent"], 0, mk.TODAY["plan"])
-
 tab1, tab2, tab3, tab4, tab5 = st.tabs(["🎯 Best price", "🛡 Will it hold up?", "⚔ Price war game", "📊 Compare plans", "🧰 Extra tools"])
-
 # ---------------- Tab 1: Best price. Shows profit, the profit-peak price (price_sweep) and the discount verdict ----------------
 with tab1:
     gain = now["profit"] - base["profit"]
